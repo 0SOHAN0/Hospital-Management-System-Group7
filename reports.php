@@ -37,8 +37,6 @@ function renderTable($title, $query, $pdo) {
     
     renderTable("Doctor Roster & Departments", "SELECT Doctor.Full_Name, Doctor.Specialization, Department.Department_Name FROM Doctor INNER JOIN Department ON Doctor.Department_Id = Department.Department_Id", $pdo);
     
-    renderTable("Patient Search: 'Rahman'", "SELECT Full_Name, Phone_Number FROM Patient WHERE Full_Name LIKE '%Rahman%'", $pdo);
-    
     renderTable("Appointment Schedule", "SELECT Appointment.Appointment_Id, Patient.Full_Name AS Patient_Name, Doctor.Full_Name AS Doctor_Name, Appointment.Appointment_Date FROM Appointment INNER JOIN Patient ON Appointment.Patient_Id = Patient.Patient_Id INNER JOIN Doctor ON Appointment.Doctor_Id = Doctor.Doctor_Id", $pdo);
     
     renderTable("Premium Doctors (Above Average Consultation Fee)", "SELECT Doctor_Id, Full_Name, Specialization, Consultation_Fee FROM Doctor WHERE Consultation_Fee > (SELECT AVG(Consultation_Fee) FROM Doctor)", $pdo);
